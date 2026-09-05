@@ -25,7 +25,7 @@ export default [
     ],
     plugins: [
       PeerDepsExternalPlugin(),
-      resolve(),
+      resolve({ extensions: [".js", ".jsx", ".ts", ".tsx", ".json"] }),
       commonjs(),
       typescript({
         tsconfig: "./tsconfig.json",
