@@ -1,6 +1,6 @@
 import React, { type PropsWithChildren } from "react";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
-import { darkTheme, getTheme, lightTheme } from "./theme";
+import { getTheme } from "./theme";
 import { useWebFonts } from "../hooks/useWebFonts";
 import { typography } from "../constants";
 

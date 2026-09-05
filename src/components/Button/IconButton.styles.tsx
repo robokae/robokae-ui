@@ -9,6 +9,6 @@ export const StyledButton = styled(Button)`
   border-radius: 0.5rem;
 
   &:hover {
-    background-color: ${({ theme }) => theme.button.hover};
+    background-color: ${({ theme }) => theme.background.secondary};
   }
 `;
