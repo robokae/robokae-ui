@@ -1,7 +1,5 @@
 export * from "./button";
 export * from "./card";
-export * from "./collapsible";
-export * from "./heading";
 export * from "./icon";
 export * from "./input";
 export * from "./tooltip";
