@@ -5,6 +5,7 @@ import { dts } from "rollup-plugin-dts";
 import terser from "@rollup/plugin-terser";
 import typescript from "rollup-plugin-typescript2";
 import PeerDepsExternalPlugin from "rollup-plugin-peer-deps-external";
+import postcss from "rollup-plugin-postcss";
 
 const packageJson = require("./package.json");
 
@@ -33,6 +34,7 @@ export default [
       }),
       json(),
       terser(),
+      postcss({ modules: true }),
     ],
     external: [
       ...Object.keys(packageJson.peerDependencies || {}),
