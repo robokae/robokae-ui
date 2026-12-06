@@ -50,6 +50,7 @@
     "@types/webfontloader": "^1.6.38",
     "babel-loader": "^8.4.1",
     "conventional-changelog-conventionalcommits": "^10.2.1",
+    "css-loader": "^7.1.5",
     "rollup": "^3.29.5",
     "rollup-plugin-dts": "^6.2.3",
     "rollup-plugin-peer-deps-external": "^2.2.4",
@@ -57,6 +58,7 @@
     "rollup-plugin-typescript2": "^0.36.0",
     "semantic-release": "^24.2.9",
     "storybook": "^10.0.2",
+    "style-loader": "^4.0.0",
     "theme-ui": "^0.16.1",
     "typescript": "^5.2.2",
     "webpack": "^5.88.2"
