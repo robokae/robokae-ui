@@ -1,0 +1,10 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-lg);
+  gap: var(--spacing-xs);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  box-shadow: var(--color-shadow);
+}

@@ -1,50 +1,93 @@
-import React, { type HTMLAttributes, type PropsWithChildren } from "react";
-import { Container, Header, Popup } from "./Modal.styles";
-import Overlay from "../overlay/Overlay";
+import React, {
+  type ButtonHTMLAttributes,
+  type DialogHTMLAttributes,
+  type HTMLAttributes,
+  type MouseEvent,
+  type PropsWithChildren,
+  type ReactNode,
+} from "react";
 import { ModalProvider, useModalContext } from "./ModalContext";
-import { Heading } from "../heading";
-import { IconButton } from "../button";
+import styles from "./Modal.module.css";
+import { Card } from "../card";
 
-export interface ModalProps
-  extends PropsWithChildren<HTMLAttributes<HTMLDivElement>> {
-  overlay?: boolean;
+export interface ModalProps extends PropsWithChildren {
+  showOverlay?: boolean;
 }
 
-function Modal({ overlay, children, ...rest }: ModalProps) {
+function Modal(props: ModalProps) {
+  return <Modal.Root {...props} />;
+}
+
+Modal.Root = function ({ showOverlay, children, ...props }: ModalProps) {
   return (
-    <ModalProvider overlay={overlay} {...rest}>
+    <ModalProvider showOverlay={showOverlay} {...props}>
       {children}
     </ModalProvider>
   );
-}
-
-Modal.Trigger = function ({ children }: PropsWithChildren) {
-  const { open } = useModalContext();
-  return <div onClick={open}>{children}</div>;
 };
 
-Modal.Header = function ({ children }: PropsWithChildren) {
+interface ModalActionProps {
+  children: React.ReactElement<{
+    onClick?: React.MouseEventHandler<HTMLElement>;
+  }>;
+}
+
+Modal.Trigger = function ({ children }: ModalActionProps) {
+  const { open } = useModalContext();
+
+  return React.cloneElement(children, {
+    onClick: open,
+  });
+};
+
+Modal.Close = function ({ children }: ModalActionProps) {
   const { close } = useModalContext();
+
+  return React.cloneElement(children, {
+    onClick: close,
+  });
+};
+
+Modal.Header = function ({
+  children,
+  ...props
+}: PropsWithChildren<HTMLAttributes<HTMLDivElement>>) {
   return (
-    <Header>
-      <Heading as="h5">{children}</Heading>
-      <IconButton name="XLg" onClick={close} />
-    </Header>
+    <header className={styles.header} {...props}>
+      {children}
+    </header>
+  );
+};
+
+Modal.Title = function ({
+  children,
+  ...props
+}: PropsWithChildren<HTMLAttributes<HTMLHeadingElement>>) {
+  return (
+    <h3 className={styles.title} {...props}>
+      {children}
+    </h3>
   );
 };
 
 Modal.Content = function ({
   children,
+  className,
+  ...props
 }: PropsWithChildren<HTMLAttributes<HTMLDivElement>>) {
-  const { display, close, overlay } = useModalContext();
+  const { display, close, showOverlay } = useModalContext();
+
+  if (!display) {
+    return null;
+  }
 
   return (
-    display && (
-      <Container>
-        {overlay && <Overlay onClick={close} />}
-        <Popup className={!overlay ? "boxShadow" : ""}>{children}</Popup>
-      </Container>
-    )
+    <div className={styles.content} {...props}>
+      {showOverlay && <div className={styles.overlay} onClick={close} />}
+      <Card className={[styles.panel, className].filter(Boolean).join(" ")}>
+        {children}
+      </Card>
+    </div>
   );
 };
 

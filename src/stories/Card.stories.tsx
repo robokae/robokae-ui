@@ -12,7 +12,7 @@ export default meta;
 export const Default = {
   render: () => (
     <Card style={{ width: "500px" }}>
-      <Card.Heading as="h5">Card heading</Card.Heading>
+      <Card.Heading>Card heading</Card.Heading>
       <Card.Content>
         <p>
           Wafer cheesecake sesame snaps cake shortbread chocolate cake. Powder

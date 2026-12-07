@@ -1,8 +1,10 @@
+/// <reference path="./css.d.ts" />
 import { Preview } from "@storybook/react";
 import { GlobalStyle } from "../src/components/GlobalStyle";
 import { ThemeProvider } from "styled-components";
 import { getTheme } from "../src/theme/theme";
 import { withThemeFromJSXProvider } from "@storybook/addon-themes";
+import "../src/components/styles/tokens.css";
 
 const preview: Preview = {
   decorators: [
@@ -16,9 +18,9 @@ const preview: Preview = {
       GlobalStyles: GlobalStyle,
     }),
     (Story, context) => {
-      const background =
-        context.globals.theme === "dark" ? "#11191F" : "#F0F1F2";
-      document.body.style.backgroundColor = background;
+      const theme = context.globals.theme === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      document.body.style.backgroundColor = "var(--color-background-primary)";
       return Story();
     },
   ],

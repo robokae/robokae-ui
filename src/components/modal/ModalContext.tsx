@@ -7,30 +7,28 @@ import React, {
 
 interface ModalContextType {
   display: boolean;
-  toggle: () => void;
   open: () => void;
   close: () => void;
-  overlay: boolean;
+  showOverlay?: boolean;
 }
 
 const ModalContext = createContext<ModalContextType | null>(null);
 
 interface ModalProviderProps extends PropsWithChildren {
-  overlay?: boolean;
+  showOverlay?: boolean;
 }
 
 export const ModalProvider = ({
-  overlay = true,
+  showOverlay = true,
   children,
 }: ModalProviderProps) => {
   const [display, setDisplay] = useState(false);
 
-  const toggle = () => setDisplay((prev) => !prev);
   const open = () => setDisplay(true);
   const close = () => setDisplay(false);
 
   return (
-    <ModalContext.Provider value={{ display, toggle, open, close, overlay }}>
+    <ModalContext.Provider value={{ display, open, close, showOverlay }}>
       {children}
     </ModalContext.Provider>
   );

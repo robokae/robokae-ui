@@ -1,27 +1,41 @@
 import React, { type HTMLAttributes, type PropsWithChildren } from "react";
-import { Container } from "./Card.styles";
-import { type HeadingProps } from "../heading/Heading.types";
-import { Heading } from "../heading";
+import styles from "./Card.module.css";
 
 function Card({
   children,
-  ...rest
+  className,
+  ...props
 }: PropsWithChildren<HTMLAttributes<HTMLDivElement>>) {
-  return <Container {...rest}>{children}</Container>;
+  return (
+    <div
+      className={[styles.card, className].filter(Boolean).join(" ")}
+      {...props}
+    >
+      {children}
+    </div>
+  );
 }
 
-Card.Heading = function ({ as = "h5", children, ...rest }: HeadingProps) {
-  return (
-    <Heading as={as} {...rest}>
-      {children}
-    </Heading>
-  );
+type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+interface CardHeadingProps
+  extends PropsWithChildren<HTMLAttributes<HTMLHeadingElement>> {
+  as?: HeadingTag;
+}
+
+Card.Heading = function ({
+  as: Tag = "h3",
+  children,
+  ...props
+}: CardHeadingProps) {
+  return <Tag {...props}>{children}</Tag>;
 };
 
 Card.Content = function ({
   children,
+  ...props
 }: PropsWithChildren<HTMLAttributes<HTMLDivElement>>) {
-  return children;
+  return <div {...props}>{children}</div>;
 };
 
 export default Card;
