@@ -1,0 +1,9 @@
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  field-sizing: content;
+  resize: none;
+  min-height: 12em;
+  max-height: 70vh;
+  overflow-y: auto;
+}

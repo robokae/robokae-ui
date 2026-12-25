@@ -13,6 +13,7 @@ export const GlobalStyle = createGlobalStyle`
     }
 
     button, input, label, select, textarea, option, optgroup {
+        font-size: inherit;
         font-family: inherit;
         color: inherit;
     }

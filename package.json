@@ -73,6 +73,7 @@
   "dependencies": {
     "@storybook/addon-themes": "^10.0.2",
     "@types/styled-components": "^5.1.35",
+    "clsx": "^2.1.1",
     "react-bootstrap-icons": "^1.11.6",
     "styled-components": "^6.1.19",
     "webfontloader": "^1.6.28"
