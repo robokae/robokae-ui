@@ -1,12 +1,12 @@
 import commonjs from "@rollup/plugin-commonjs";
 import resolve from "@rollup/plugin-node-resolve";
 import json from "@rollup/plugin-json";
+import swc from "@rollup/plugin-swc";
 import terser from "@rollup/plugin-terser";
 import PeerDepsExternalPlugin from "rollup-plugin-peer-deps-external";
 import postcss from "rollup-plugin-postcss";
 
 const packageJson = require("./package.json");
-const esbuild = require("rollup-plugin-esbuild").default;
 
 export default [
   {
@@ -28,7 +28,16 @@ export default [
       resolve({ extensions: [".js", ".jsx", ".ts", ".tsx", ".json"] }),
       commonjs(),
       json(),
-      esbuild(),
+      swc({
+        include: ["**/*.ts", "**/*.tsx"],
+        swc: {
+          jsc: {
+            parser: { syntax: "typescript", tsx: true },
+            transform: { react: { runtime: "classic" } },
+            target: "esnext",
+          },
+        },
+      }),
       terser(),
       postcss({ modules: true }),
     ],
