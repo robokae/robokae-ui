@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/robokae/robokae-ui/compare/v1.1.0...v1.1.1) (2026-12-25)
+
+### Bug Fixes
+
+* update release.yml ([76b0e4a](https://github.com/robokae/robokae-ui/commit/76b0e4a26f222c1eb72a1fab56c60b9a6e27b76e))
+
 ## [1.1.0](https://github.com/robokae/robokae-ui/compare/v1.0.0...v1.1.0) (2026-12-25)
 
 ### Features
