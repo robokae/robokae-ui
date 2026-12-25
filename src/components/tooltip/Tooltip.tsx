@@ -1,32 +1,47 @@
 import React, {
   type FC,
   type HTMLAttributes,
-  type ReactNode,
+  type PropsWithChildren,
   useState,
 } from "react";
-import { Container, Trigger } from "./Tooltip.styles";
+import clsx from "clsx";
+import styles from "./Tooltip.module.css";
 
-export interface TooltipProps extends HTMLAttributes<HTMLDivElement> {
+export interface TooltipProps extends PropsWithChildren<
+  HTMLAttributes<HTMLSpanElement>
+> {
+  text: string;
   position?: "top" | "bottom" | "left" | "right";
-  children: ReactNode;
 }
 
-const Tooltip: FC<TooltipProps> = ({
-  content,
+export default function Tooltip({
+  text,
   position = "bottom",
   children,
-}) => {
+  className,
+  onMouseEnter,
+  onMouseLeave,
+  ...props
+}: TooltipProps) {
   const [display, setDisplay] = useState(false);
 
   return (
-    <Trigger
-      onMouseEnter={() => setDisplay(true)}
-      onMouseLeave={() => setDisplay(false)}
+    <span
+      className={clsx(className, styles.trigger)}
+      onMouseEnter={(event) => {
+        setDisplay(true);
+        onMouseEnter?.(event);
+      }}
+      onMouseLeave={(event) => {
+        setDisplay(false);
+        onMouseLeave?.(event);
+      }}
+      {...props}
     >
       {children}
-      {display && <Container position={position}>{content}</Container>}
-    </Trigger>
+      {display && (
+        <span className={clsx(styles.tooltip, styles[position])}>{text}</span>
+      )}
+    </span>
   );
-};
-
-export default Tooltip;
+}

@@ -6,9 +6,6 @@ const meta: Meta<typeof Tooltip> = {
   component: Tooltip,
   title: "Tooltip",
   argTypes: {
-    content: {
-      control: "text",
-    },
     position: {
       control: "select",
       options: ["top", "bottom", "left", "right"],
@@ -20,7 +17,7 @@ export default meta;
 
 export const Default = {
   args: {
-    content: "Hint",
+    text: "Hint",
     position: "bottom",
   },
   render: ({ ...props }: ComponentProps<typeof Tooltip>) => (
@@ -32,7 +29,7 @@ export const Default = {
         justifyContent: "center",
       }}
     >
-      <Tooltip content={props.content} position={props.position}>
+      <Tooltip text={props.text} position={props.position}>
         Hover over me
       </Tooltip>
     </div>
