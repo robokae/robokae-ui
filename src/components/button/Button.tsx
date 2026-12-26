@@ -1,76 +1,38 @@
-import React, { type ButtonHTMLAttributes, type FC } from "react";
-import { ArrowRight } from "react-bootstrap-icons";
-import {
-  Container,
-  FilledButton,
-  OutlinedButton,
-  PlainButton,
-} from "./Button.styles";
-import type { ButtonTypes } from "../../types/theme";
+import React, {
+  type ButtonHTMLAttributes,
+  type PropsWithChildren,
+} from "react";
+import clsx from "clsx";
+import styles from "./Button.module.css";
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends PropsWithChildren<
+  ButtonHTMLAttributes<HTMLButtonElement>
+> {
   variant?: "filled" | "outline" | "plain";
-  colorScheme?: typeof ButtonTypes;
+  colorScheme?: "success" | "info";
   rounded?: boolean;
-  arrow?: boolean;
 }
 
-const Button: FC<ButtonProps> = ({
+export default function Button({
   variant = "plain",
   colorScheme = "info",
   rounded = false,
-  arrow = false,
-  disabled = false,
-  onClick,
+  className,
   children,
-  ...rest
-}) => {
-  const content = arrow ? (
-    <Container>
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      className={clsx(
+        styles.button,
+        styles[variant],
+        styles[colorScheme],
+        rounded && variant !== "plain" && styles.rounded,
+        className,
+      )}
+      {...props}
+    >
       {children}
-      <ArrowRight />
-    </Container>
-  ) : (
-    children
+    </button>
   );
-
-  switch (variant) {
-    case "filled":
-      return (
-        <FilledButton
-          $colorScheme={colorScheme}
-          $rounded={rounded}
-          disabled={disabled}
-          onClick={onClick}
-          {...rest}
-        >
-          {content}
-        </FilledButton>
-      );
-    case "outline":
-      return (
-        <OutlinedButton
-          $colorScheme={colorScheme}
-          $rounded={rounded}
-          disabled={disabled}
-          onClick={onClick}
-          {...rest}
-        >
-          {content}
-        </OutlinedButton>
-      );
-    default:
-      return (
-        <PlainButton
-          $colorScheme={colorScheme}
-          onClick={onClick}
-          disabled={disabled}
-          {...rest}
-        >
-          {content}
-        </PlainButton>
-      );
-  }
-};
-
-export default Button;
+}

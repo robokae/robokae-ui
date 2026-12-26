@@ -1,10 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react-webpack5";
 import { Button } from "../components/button";
-import { ComponentProps } from "react";
-
-type StoryProps = ComponentProps<typeof Button> & {
-  label: string;
-};
 
 const meta: Meta<typeof Button> = {
   component: Button,
@@ -21,55 +16,41 @@ const meta: Meta<typeof Button> = {
     rounded: {
       control: "boolean",
     },
-    arrow: {
-      control: "boolean",
-    },
   },
 };
 
 export default meta;
 
-const LABEL = "Click me";
+const label = "Click me";
 
-export const Filled = {
+type Story = StoryObj<typeof meta>;
+
+export const Filled: Story = {
   args: {
+    children: label,
+    variant: "filled",
     colorScheme: "info",
-    label: LABEL,
     rounded: false,
-    arrow: false,
     disabled: false,
   },
-  render: ({ label, ...args }: StoryProps) => (
-    <Button variant="filled" {...args}>
-      {label}
-    </Button>
-  ),
 };
 
-export const Outline = {
+export const Outline: Story = {
   args: {
+    children: label,
+    variant: "outline",
     colorScheme: "info",
-    label: LABEL,
     rounded: false,
-    arrow: false,
     disabled: false,
   },
-  render: ({ label, ...args }: StoryProps) => (
-    <Button variant="outline" {...args}>
-      {label}
-    </Button>
-  ),
 };
 
-export const Plain = {
+export const Plain: Story = {
   args: {
+    children: label,
+    variant: "plain",
     colorScheme: "info",
-    label: LABEL,
     rounded: false,
-    arrow: false,
     disabled: false,
   },
-  render: ({ label, ...args }: StoryProps) => (
-    <Button {...args}>{label}</Button>
-  ),
 };

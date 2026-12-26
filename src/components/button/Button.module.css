@@ -1,0 +1,64 @@
+.button {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: none;
+  outline: none;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.filled,
+.outline {
+  border-radius: var(--radius-sm);
+}
+
+.rounded {
+  border-radius: var(--radius-full);
+}
+
+.success {
+  --button-background: var(--color-success);
+  --button-foreground: var(--color-success-foreground);
+  --button-hover-background: var(--color-success-hover);
+  --button-hover-foreground: var(--color-success-foreground);
+}
+
+.info {
+  --button-background: var(--color-info);
+  --button-foreground: var(--color-info-foreground);
+  --button-hover-background: var(--color-info-hover);
+  --button-hover-foreground: var(--color-info-foreground);
+}
+
+.filled {
+  color: var(--button-foreground);
+  background-color: var(--button-background);
+}
+
+.filled:hover {
+  color: var(--button-hover-foreground);
+  background-color: var(--button-hover-background);
+}
+
+.outline {
+  color: var(--button-background);
+  background-color: transparent;
+  border: 1px solid var(--button-background);
+}
+
+.outline:hover {
+  color: var(--button-foreground);
+  background-color: var(--button-background);
+  border-color: transparent;
+}
+
+.plain {
+  padding: 0;
+  color: var(--button-background);
+}

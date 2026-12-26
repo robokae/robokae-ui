@@ -7,8 +7,6 @@ interface ButtonTheme {
   hoverText: string;
 }
 
-export const ButtonTypes: string = "success" | "info" | "warning" | "disabled";
-
 declare module "styled-components" {
   export interface DefaultTheme {
     background: {
