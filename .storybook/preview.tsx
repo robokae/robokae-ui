@@ -1,10 +1,10 @@
 /// <reference path="./css.d.ts" />
 import { Preview } from "@storybook/react";
-import { GlobalStyle } from "../src/components/GlobalStyle";
 import { ThemeProvider } from "styled-components";
 import { getTheme } from "../src/theme/theme";
 import { withThemeFromJSXProvider } from "@storybook/addon-themes";
 import "../src/components/styles/tokens.css";
+import "../src/components/styles/global.css";
 
 const preview: Preview = {
   decorators: [
@@ -15,7 +15,6 @@ const preview: Preview = {
       },
       defaultTheme: "light",
       Provider: ThemeProvider,
-      GlobalStyles: GlobalStyle,
     }),
     (Story, context) => {
       const theme = context.globals.theme === "dark" ? "dark" : "light";
