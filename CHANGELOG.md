@@ -1,3 +1,11 @@
+## [1.2.0](https://github.com/robokae/robokae-ui/compare/v1.1.1...v1.2.0) (2026-12-26)
+
+### Features
+
+* refactor Button component to make it simpler and more readable ([af8c5ef](https://github.com/robokae/robokae-ui/commit/af8c5efe3657293c855083ae738f0372e3120227))
+* update theming logic to not depend on styled-components ([106e9ff](https://github.com/robokae/robokae-ui/commit/106e9ff16289fab8fd3b2f83f3398e1a9e668809))
+* update Tooltip component ([959bec3](https://github.com/robokae/robokae-ui/commit/959bec33bbe3391572ed68156b749bc728c03e8c))
+
 ## [1.1.1](https://github.com/robokae/robokae-ui/compare/v1.1.0...v1.1.1) (2026-12-25)
 
 ### Bug Fixes
