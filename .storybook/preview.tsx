@@ -1,27 +1,19 @@
-/// <reference path="./css.d.ts" />
+/// <reference path="../src/types/css.d.ts" />
 import { Preview } from "@storybook/react";
-import { ThemeProvider } from "styled-components";
-import { getTheme } from "../src/theme/theme";
-import { withThemeFromJSXProvider } from "@storybook/addon-themes";
+import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import "../src/components/styles/tokens.css";
 import "../src/components/styles/global.css";
 
 const preview: Preview = {
   decorators: [
-    withThemeFromJSXProvider({
+    withThemeByDataAttribute({
       themes: {
-        light: getTheme("light"),
-        dark: getTheme("dark"),
+        light: "light",
+        dark: "dark",
       },
       defaultTheme: "light",
-      Provider: ThemeProvider,
+      attributeName: "data-theme",
     }),
-    (Story, context) => {
-      const theme = context.globals.theme === "dark" ? "dark" : "light";
-      document.documentElement.dataset.theme = theme;
-      document.body.style.backgroundColor = "var(--color-background-primary)";
-      return Story();
-    },
   ],
 };
 

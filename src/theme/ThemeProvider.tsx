@@ -1,6 +1,4 @@
-import React, { type PropsWithChildren } from "react";
-import { ThemeProvider as StyledThemeProvider } from "styled-components";
-import { getTheme } from "./theme";
+import React, { useEffect, type PropsWithChildren } from "react";
 import { useWebFonts } from "../hooks/useWebFonts";
 import { typography } from "../constants";
 
@@ -13,9 +11,10 @@ export const ThemeProvider: React.FC<PropsWithChildren<ThemeProviderProps>> = ({
   theme = "light",
 }) => {
   useWebFonts(typography.fontFamilies);
-  return (
-    <StyledThemeProvider theme={getTheme(theme)}>
-      {children}
-    </StyledThemeProvider>
-  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  return <>{children}</>;
 };
