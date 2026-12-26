@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/robokae/robokae-ui/compare/v1.2.0...v1.3.0) (2026-12-26)
+
+### Features
+
+* update Button and form control styles ([a0f3bbf](https://github.com/robokae/robokae-ui/commit/a0f3bbfc8e38ccbfbad320b79b37c8dc2c509ee0))
+
 ## [1.2.0](https://github.com/robokae/robokae-ui/compare/v1.1.1...v1.2.0) (2026-12-26)
 
 ### Features
