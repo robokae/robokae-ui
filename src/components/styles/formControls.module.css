@@ -7,11 +7,10 @@
 .label {
   color: var(--color-text-secondary);
   font-weight: 500;
-  font-size: smaller;
 }
 
 .field {
-  padding: var(--spacing-xs);
+  padding: var(--spacing-sm);
   outline: none;
   color: var(--color-text-primary);
   background-color: var(--color-surface);
@@ -20,8 +19,8 @@
 }
 
 .field:focus {
-  border-width: 2px;
   border-color: var(--color-success);
+  box-shadow: 0 0 0 1px var(--color-success);
 }
 
 .field.error {
@@ -31,5 +30,4 @@
 
 .errorMessage {
   color: var(--color-error);
-  font-size: smaller;
 }
