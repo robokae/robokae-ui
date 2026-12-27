@@ -4,3 +4,4 @@ export * from "./input";
 export * from "./textarea";
 export * from "./tooltip";
 export * from "./modal";
+export * from "./select";
