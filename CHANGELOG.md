@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/robokae/robokae-ui/compare/v1.3.0...v1.4.0) (2026-12-27)
+
+### Features
+
+* implement Select component ([4b1d7ba](https://github.com/robokae/robokae-ui/commit/4b1d7ba6d2114f7e258a49af38ba6f43ed2d1119))
+
 ## [1.3.0](https://github.com/robokae/robokae-ui/compare/v1.2.0...v1.3.0) (2026-12-26)
 
 ### Features
