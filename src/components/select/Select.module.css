@@ -1,0 +1,60 @@
+.trigger {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: pointer;
+}
+
+.placeholder {
+  display: flex;
+  justify-content: left;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+}
+
+.content {
+  width: var(--radix-select-trigger-width);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.measure > span {
+  display: block;
+  width: max-content;
+}
+
+.viewport {
+  max-height: min(15rem, var(--radix-select-content-available-height, 15rem));
+  overflow-y: auto;
+}
+
+.item {
+  padding: var(--spacing-sm) var(--spacing-md);
+  outline: none;
+  cursor: pointer;
+}
+
+.item[data-highlighted] {
+  background-color: var(--color-surface-hover);
+}

@@ -46,6 +46,7 @@
   --color-text-primary: #3e4b55;
   --color-text-secondary: #5c6c79;
   --color-surface: #f2f3f3;
+  --color-surface-hover: #e7e9eb;
   --color-surface-inverse: #52606b;
   --color-surface-inverse-foreground: #ebedef;
 }
@@ -64,6 +65,7 @@
   --color-text-primary: #dfedee;
   --color-text-secondary: #758392;
   --color-surface: #11181c;
+  --color-surface-hover: #1c2429;
   --color-surface-inverse: #2f3a44;
   --color-surface-inverse-foreground: #f8f8f8;
 }
