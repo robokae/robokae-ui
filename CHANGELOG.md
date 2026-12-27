@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/robokae/robokae-ui/compare/v1.4.0...v1.4.1) (2026-12-27)
+
+### Bug Fixes
+
+* export Select component ([d4506a6](https://github.com/robokae/robokae-ui/commit/d4506a67da3ca29457d5651d2b6d67233b3ca4bc))
+
 ## [1.4.0](https://github.com/robokae/robokae-ui/compare/v1.3.0...v1.4.0) (2026-12-27)
 
 ### Features
