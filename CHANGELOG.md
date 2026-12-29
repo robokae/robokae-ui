@@ -1,3 +1,9 @@
+## [1.4.3](https://github.com/robokae/robokae-ui/compare/v1.4.2...v1.4.3) (2026-12-29)
+
+### Bug Fixes
+
+* update className placement in Textarea component ([bb8d869](https://github.com/robokae/robokae-ui/commit/bb8d869b44dff992ddbff62f5a9cfaa9d4264e05))
+
 ## [1.4.2](https://github.com/robokae/robokae-ui/compare/v1.4.1...v1.4.2) (2026-12-29)
 
 ### Bug Fixes
