@@ -1,3 +1,9 @@
+## [1.4.2](https://github.com/robokae/robokae-ui/compare/v1.4.1...v1.4.2) (2026-12-29)
+
+### Bug Fixes
+
+* update components to support custom classNames ([7121819](https://github.com/robokae/robokae-ui/commit/712181959dc8d724e2704570356b07206e4e6b60))
+
 ## [1.4.1](https://github.com/robokae/robokae-ui/compare/v1.4.0...v1.4.1) (2026-12-27)
 
 ### Bug Fixes
