@@ -3,8 +3,7 @@ import clsx from "clsx";
 import styles from "./Textarea.module.css";
 import sharedStyles from "../styles/formControls.module.css";
 
-export interface TextareaProps
-  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   errorMessage?: string;
 }
@@ -12,10 +11,11 @@ export interface TextareaProps
 export default function Textarea({
   label,
   errorMessage,
+  className,
   ...props
 }: TextareaProps) {
   return (
-    <div className={sharedStyles.container}>
+    <div className={clsx(sharedStyles.container, className)}>
       {label && <label className={sharedStyles.label}>{label}</label>}
       <textarea
         className={clsx(

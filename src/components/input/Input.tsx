@@ -7,9 +7,14 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   errorMessage?: string;
 }
 
-export default function Input({ label, errorMessage, ...props }: InputProps) {
+export default function Input({
+  label,
+  errorMessage,
+  className,
+  ...props
+}: InputProps) {
   return (
-    <div className={sharedStyles.container}>
+    <div className={clsx(sharedStyles.container, className)}>
       {label && (
         <label className={sharedStyles.label} htmlFor={props.id}>
           {label}

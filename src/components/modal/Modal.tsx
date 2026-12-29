@@ -9,6 +9,7 @@ import React, {
 import { ModalProvider, useModalContext } from "./ModalContext";
 import styles from "./Modal.module.css";
 import { Card } from "../card";
+import clsx from "clsx";
 
 export interface ModalProps extends PropsWithChildren {
   showOverlay?: boolean;
@@ -84,9 +85,7 @@ Modal.Content = function ({
   return (
     <div className={styles.content} {...props}>
       {showOverlay && <div className={styles.overlay} onClick={close} />}
-      <Card className={[styles.panel, className].filter(Boolean).join(" ")}>
-        {children}
-      </Card>
+      <Card className={clsx(styles.panel, className)}>{children}</Card>
     </div>
   );
 };

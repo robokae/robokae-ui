@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import * as RadixSelect from "@radix-ui/react-select";
 import styles from "./Select.module.css";
+import clsx from "clsx";
 
 export interface SelectOption {
   label: string;
@@ -29,6 +30,7 @@ export default function Select({
   defaultValue,
   placeholder,
   indicator,
+  className,
   ...props
 }: SelectProps) {
   const measureRef = useRef<HTMLSpanElement>(null);
@@ -52,7 +54,10 @@ export default function Select({
       defaultValue={defaultValue ?? options[0].value}
       onValueChange={onValueChange}
     >
-      <RadixSelect.Trigger className={styles.trigger} {...props}>
+      <RadixSelect.Trigger
+        className={clsx(styles.trigger, className)}
+        {...props}
+      >
         <span className={styles.placeholder} style={{ width: maxOptionWidth }}>
           <RadixSelect.Value placeholder={placeholder ?? options[0].label} />
         </span>

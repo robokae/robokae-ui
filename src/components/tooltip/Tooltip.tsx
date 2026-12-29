@@ -18,16 +18,16 @@ export default function Tooltip({
   text,
   position = "bottom",
   children,
-  className,
   onMouseEnter,
   onMouseLeave,
+  className,
   ...props
 }: TooltipProps) {
   const [display, setDisplay] = useState(false);
 
   return (
     <span
-      className={clsx(className, styles.trigger)}
+      className={clsx(styles.trigger, className)}
       onMouseEnter={(event) => {
         setDisplay(true);
         onMouseEnter?.(event);
