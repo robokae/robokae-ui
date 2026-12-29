@@ -15,13 +15,14 @@ export default function Textarea({
   ...props
 }: TextareaProps) {
   return (
-    <div className={clsx(sharedStyles.container, className)}>
+    <div className={clsx(sharedStyles.container)}>
       {label && <label className={sharedStyles.label}>{label}</label>}
       <textarea
         className={clsx(
           sharedStyles.field,
           styles.textarea,
           errorMessage && sharedStyles.error,
+          className,
         )}
         {...props}
       />
