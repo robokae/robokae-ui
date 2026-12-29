@@ -1,3 +1,9 @@
+## [1.4.4](https://github.com/robokae/robokae-ui/compare/v1.4.3...v1.4.4) (2026-12-29)
+
+### Bug Fixes
+
+* update Button styling ([a3f2382](https://github.com/robokae/robokae-ui/commit/a3f238263e3348b695a28b47505cb426cb747d25))
+
 ## [1.4.3](https://github.com/robokae/robokae-ui/compare/v1.4.2...v1.4.3) (2026-12-29)
 
 ### Bug Fixes
