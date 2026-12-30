@@ -1,3 +1,9 @@
+## [1.4.5](https://github.com/robokae/robokae-ui/compare/v1.4.4...v1.4.5) (2026-12-30)
+
+### Bug Fixes
+
+* allow ref to be passed to Textarea ([527fc73](https://github.com/robokae/robokae-ui/commit/527fc734ecd2e27dbd0aa77be41b03355b4276c5))
+
 ## [1.4.4](https://github.com/robokae/robokae-ui/compare/v1.4.3...v1.4.4) (2026-12-29)
 
 ### Bug Fixes
