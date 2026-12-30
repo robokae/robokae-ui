@@ -1,9 +1,9 @@
-import React, { useRef, type TextareaHTMLAttributes } from "react";
+import React, { type ComponentPropsWithRef } from "react";
 import clsx from "clsx";
 import styles from "./Textarea.module.css";
 import sharedStyles from "../styles/formControls.module.css";
 
-export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextareaProps extends ComponentPropsWithRef<"textarea"> {
   label?: string;
   errorMessage?: string;
 }
